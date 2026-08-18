@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Settings Form</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            600: '#4f46e5',
+                            700: '#4338ca'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full font-sans antialiased text-slate-900">
+
+    <div class="min-h-full flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+        <div class="sm:mx-auto sm:w-full sm:max-w-xl">
+            <h2 class="text-center text-3xl font-extrabold tracking-tight text-slate-900">
+                Account Settings
+            </h2>
+            <p class="mt-2 text-center text-sm text-slate-600">
+                Manage your profile configuration, operational security, and preferences.
+            </p>
+        </div>
+
+        <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-xl px-4 sm:px-0">
+            <div class="bg-white py-8 px-4 shadow-xl sm:rounded-xl sm:px-10 border border-slate-100">
+                
+                <!-- Global Status Alert Banner -->
+                <div id="formAlert" class="hidden mb-6 p-4 rounded-lg text-sm transition-all duration-200" role="alert">
+                    <span id="formAlertText" class="font-medium"></span>
+                </div>
+
+                <form id="settingsForm" class="space-y-6" novalidate>
+                    
+                    <!-- Section 1: Profile Information -->
+                    <div>
+                        <h3 class="text-base font-semibold leading-6 text-slate-900 border-b border-slate-200 pb-2">
+                            Profile Information
+                        </h3>
+                        
+                        <div class="mt-4 space-y-4">
+                            <!-- Full Name -->
+                            <div>
+                                <label for="fullName" class="block text-sm font-medium text-slate-700">Full Name</label>
+                                <div class="mt-1 relative">
+                                    <input type="text" id="fullName" name="fullName" value="Alex Morgan"
+                                        class="appearance-none block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-brand-600 focus:border-brand-600 sm:text-sm">
+                                </div>
+                                <p id="fullNameError" class="mt-1.5 text-xs text-red-600 hidden flex items-center gap-1"></p>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-700">Email Address</label>
+                                <div class="mt-1 relative">
+                                    <input type="email" id="email" name="email" value="alex.morgan@example.com"
+                                        class="appearance-none block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-brand-600 focus:border-brand-600 sm:text-sm">
+                                </div>
+                                <p id="emailError" class="mt-1.5 text-xs text-red-600 hidden flex items-center gap-1"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Security & Authentication -->
+                    <div class="pt-4">
+                        <h3 class="text-base font-semibold leading-6 text-slate-900 border-b border-slate-200 pb-2">
+                            Security Credentials <span class="text-xs font-normal text-slate-500">(Optional update)</span>
+                        </h3>
+                        
+                        <div class="mt-4 space-y-4">
+                            <!-- New Password -->
+                            <div>
+                                <label for="newPassword" class="block text-sm font-medium text-slate-700">New Password</label>
+                                <div class="mt-1 relative">
+                                    <input type="password" id="newPassword" name="newPassword" placeholder="Leave blank to retain current"
+                                        class="appearance-none block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-brand-600 focus:border-brand-600 sm:text-sm">
+                                </div>
+                                <p id="newPasswordError" class="mt-1.5 text-xs text-red-600 hidden"></p>
+                            </div>
+
+                            <!-- Confirm New Password -->
+                            <div>
+                                <label for="confirmPassword" class="block text-sm font-medium text-slate-700">Confirm New Password</label>
+                                <div class="mt-1 relative">
+                                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-type new password"
+                                        class="appearance-none block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-brand-600 focus:border-brand-600 sm:text-sm">
+                                </div>
+                                <p id="confirmPasswordError" class="mt-1.5 text-xs text-red-600 hidden"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: System Preferences -->
+                    <div class="pt-4">
+                        <h3 class="text-base font-semibold leading-6 text-slate-900 border-b border-slate-200 pb-2">
+                            Preferences
+                        </h3>
+                        <div class="mt-4 space-y-4">
+                            <div>
+                                <label for="timezone" class="block text-sm font-medium text-slate-700">Timezone</label>
+                                <select id="timezone" name="timezone"
+                                    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border border-slate-300 focus:outline-none focus:ring-brand-600 focus:border-brand-600 sm:text-sm rounded-md bg-white">
+                                    <option value="UTC">UTC (Coordinated Universal Time)</option>
+                                    <option value="EST">EST (Eastern Standard Time)</option>
+                                    <option value="PST">PST (Pacific Standard Time)</option>
+                                    <option value="CET">CET (Central European Time)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-5 flex items-center justify-end space-x-3 border-t border-slate-200">
+                        <button type="button" id="resetBtn" class="bg-white py-2 px-4 border border-slate-300 rounded-md shadow-sm text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-600">
+                            Reset
+                        </button>
+                        <button type="submit" id="submitBtn" class="inline-flex justify-center items-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-600 transition-all">
+                            <span id="btnText">Save Changes</span>
+                            <svg id="btnSpinner" class="hidden animate-spin ml-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client-Side Validation Engine -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('settingsForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const formAlert = document.getElementById('formAlert');
+            const formAlertText = document.getElementById('formAlertText');
+
+            // Fields
+            const fullName = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const newPassword = document.getElementById('newPassword');
+            const confirmPassword = document.getElementById('confirmPassword');
+
+            // Error Elements
+            const fullNameError = document.getElementById('fullNameError');
+            const emailError = document.getElementById('emailError');
+            const newPasswordError = document.getElementById('newPasswordError');
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+
+            const setFieldError = (input, errorEl, message) => {
+                input.classList.add('border-red-500', 'text-red-900', 'focus:ring-red-500', 'focus:border-red-500');
+                input.classList.remove('border-slate-300', 'focus:ring-brand-600', 'focus:border-brand-600');
+                errorEl.textContent = message;
+                errorEl.classList.remove('hidden');
+            };
+
+            const clearFieldError = (input, errorEl) => {
+                input.classList.remove('border-red-500', 'text-red-900', 'focus:ring-red-500', 'focus:border-red-500');
+                input.classList.add('border-slate-300', 'focus:ring-brand-600', 'focus:border-brand-600');
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+            };
+
+            const showGlobalAlert = (type, message) => {
+                formAlert.className = `mb-6 p-4 rounded-lg text-sm block ${
+                    type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-800 border border-red-200'
+                }`;
+                formAlertText.textContent = message;
+            };
+
+            const hideGlobalAlert = () => {
+                formAlert.className = 'hidden mb-6 p-4 rounded-lg text-sm';
+            };
+
+            // Live clear handlers
+            fullName.addEventListener('input', () => clearFieldError(fullName, fullNameError));
+            email.addEventListener('input', () => clearFieldError(email, emailError));
+            newPassword.addEventListener('input', () => clearFieldError(newPassword, newPasswordError));
+            confirmPassword.addEventListener('input', () => clearFieldError(confirmPassword, confirmPasswordError));
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                hideGlobalAlert();
+                let isValid = true;
+
+                // 1. Validate Full Name
+                const nameVal = fullName.value.trim();
+                if (!nameVal) {
+                    setFieldError(fullName, fullNameError, 'Full name cannot be blank.');
+                    isValid = false;
+                } else if (nameVal.length < 2) {
+                    setFieldError(fullName, fullNameError, 'Name must be at least 2 characters long.');
+                    isValid = false;
+                }
+
+                // 2. Validate Email Format (RFC check regex pattern)
+                const emailVal = email.value.trim();
+                const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                if (!emailVal) {
+                    setFieldError(email, emailError, 'Email address is required.');
+                    isValid = false;
+                } else if (!emailRegex.test(emailVal)) {
+                    setFieldError(email, emailError, 'Please enter a structurally valid email address.');
+                    isValid = false;
+                }
+
+                // 3. Conditional Password Validation Pipeline
+                const passVal = newPassword.value;
+                const confirmVal = confirmPassword.value;
+
+                if (passVal.length > 0) {
+                    // Check strict password strength requirements
+                    const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+                    if (!passRegex.test(passVal)) {
+                        setFieldError(newPassword, newPasswordError, 'Password must be 8+ chars with uppercase, lowercase, and numbers.');
+                        isValid = false;
+                    }
+                    
+                    if (passVal !== confirmVal) {
+                        setFieldError(confirmPassword, confirmPasswordError, 'Password confirmation does not match.');
+                        isValid = false;
+                    }
+                }
+
+                if (!isValid) {
+                    showGlobalAlert('error', 'Please resolve the highlighted validation errors below.');
+                    return;
+                }
+
+                // Simulate Asynchronous API Action
+                submitBtn.disabled = true;
+                btnText.textContent = 'Saving...';
+                btnSpinner.classList.remove('hidden');
+
+                try {
+                    await new Promise(resolve => setTimeout(resolve, 1200)); // Mock latency
+                    showGlobalAlert('success', 'Settings successfully updated and saved to server.');
+                    newPassword.value = '';
+                    confirmPassword.value = '';
+                } catch (err) {
+                    showGlobalAlert('error', 'An unexpected network error occurred. Please try again.');
+                } finally {
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Save Changes';
+                    btnSpinner.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('resetBtn').addEventListener('click', () => {
+                form.reset();
+                hideGlobalAlert();
+                [fullName, email, newPassword, confirmPassword].forEach(input => {
+                    input.classList.remove('border-red-500', 'text-red-900', 'focus:ring-red-500', 'focus:border-red-500');
+                    input.classList.add('border-slate-300');
+                });
+                [fullNameError, emailError, newPasswordError, confirmPasswordError].forEach(el => el.classList.add('hidden'));
+            });
+        });
+    </script>
+</body>
+</html>
+
+<!-- 
+  ===========================================================================
+  VERIFICATION & TESTING SECTION (QA Checklist)
+  ===========================================================================
+  1. Empty State Handling: 
+     - Clear Full Name or Email field and submit -> Verifies inline validation 
+       errors appear instantly with explicit red ring styling.
+  2. Malformed Email Edge Case:
+     - Input "alex.morgan@", "alex@domain", or "missing-at-sign.com" -> Verifies 
+     regex pattern blocks submission and throws format errors.
+  3. Optional Password Verification Logic:
+     - Leave password boxes empty -> Submits normally without touching credentials.
+     - Input short password ("Ab1") -> Throws complexity failure rule.
+     - Type mismatch in confirmation -> Triggers mismatch validation state.
+  4. State Management & Loading Feedback:
+     - Valid submission triggers button disable state, active spinner graphic, 
+     and transitions to an emerald global success message banner.
+  ===========================================================================
+-->
